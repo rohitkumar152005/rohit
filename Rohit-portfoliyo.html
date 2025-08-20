@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rohit Kumar | Portfolio</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/J6MdGJPDK3GQe1b4Gk4/2mRZyG4q2UP3V9GZqQ6Yf5Q8nP3lFv7QG6iZk7PZyZxVjQ3G8aZAQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --bg1:#06060a;              /* deep black */
+      --bg2:#071c12;              /* deep greenish */
+      --card:#0c1117cc;           /* translucent */
+      --text:#d9e8db;             /* soft white */
+      --muted:#a7b9ac;
+      --neon-green:#20ff80;
+      --neon-red:#ff3355;
+      --accent:#00d67a;
+      --ring-green:#00ff99;
+      --ring-red:#ff0055;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 0 0 transparent;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(0,255,140,.12), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(255,80,120,.10), transparent 60%),
+                  linear-gradient(120deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      min-height:100dvh;
+      a {
+    text-decoration: none;
+    color: green;
+}
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(10px);
+      background:linear-gradient(90deg, rgba(0,0,0,.65), rgba(10,20,15,.65));
+      border-bottom:1px solid var(--border);
+    }
+    .nav{max-width:1200px; margin:auto; padding:12px 18px; display:flex; align-items:center; gap:14px}
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px;
+    }
+    .rk-badge{
+      width:38px; height:38px; border-radius:50%;
+      background: conic-gradient(from 180deg, var(--neon-red), var(--neon-green), var(--neon-red));
+      display:grid; place-items:center; font-weight:800; color:#000; text-shadow:0 0 10px rgba(255,255,255,.35);
+      box-shadow:0 0 18px rgba(0,255,140,.35), 0 0 28px rgba(255,51,85,.25) inset;
+    }
+    .brand{font-size:18px}
+    .brand strong{font-size:20px; text-transform:uppercase; letter-spacing:1px}
+
+    nav{margin-left:auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+    nav a{
+      color:var(--text); text-decoration:none; font-weight:500; padding:8px 12px; border-radius:999px; border:1px solid transparent;
+    }
+    nav a:hover, nav a:focus{
+      text-shadow:0 0 10px var(--neon-green), 0 0 6px var(--neon-red);
+      box-shadow:0 0 18px rgba(255,51,85,.45);
+      border-color:rgba(255,255,255,.12);
+    }
+    .hire-btn{
+      margin-left:6px; padding:10px 16px; border-radius:12px; font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,.18);
+      background:linear-gradient(135deg, rgba(0,255,153,.2), rgba(255,51,85,.2));
+      color:var(--text);
+    }
+    .hire-btn:hover{
+      box-shadow:0 0 25px rgba(0,255,153,.45), 0 0 25px rgba(255,51,85,.35) inset;
+      transform:translateY(-1px);
+    }
+
+    /* ===== LAYOUT / CARDS ===== */
+    .container{max-width:1100px; margin:auto; padding:28px 18px}
+    section{scroll-margin-top:90px}
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; position:relative;
+      box-shadow:0 0 0 rgba(0,0,0,0); transition:box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+    }
+    .card:hover{ box-shadow:0 0 30px rgba(255,51,85,.35); border-color:rgba(255,255,255,.18)}
+
+    h2.section-title{
+      margin:0 0 18px; font-size:28px; letter-spacing:.6px;
+      text-shadow:0 0 12px var(--neon-green), 0 0 8px var(--neon-red);
+    }
+
+    /* ===== HERO ===== */
+    .hero{ display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center }
+    .title{font-size:36px; margin:2px 0 8px; line-height:1.15}
+    .typed{ font-size:18px; min-height:26px; white-space:nowrap }
+    .typed .cursor{ display:inline-block; width:10px; height:22px; background:var(--neon-green); margin-left:6px; animation:blink .8s steps(1) infinite }
+    @keyframes blink{ 50%{opacity:.15} }
+
+    .avatar-wrap{ position:relative; width:min(350px,78%); aspect-ratio:1/1; margin:8px auto; }
+    .avatar-ring{ position:absolute; inset:-10px; border-radius:50%; filter:drop-shadow(0 0 18px rgba(0,255,140,.6));
+      background:conic-gradient(from 0deg, var(--ring-green), var(--ring-red), var(--ring-green));
+      animation:spin 5.5s linear infinite;
+      mask: radial-gradient(circle, transparent 57%, black 58%);
+    }
+    @keyframes spin{ to{ transform:rotate(360deg) } }
+    .avatar{ position:absolute; inset:0; border-radius:50%; overflow:hidden; border:2px solid rgba(255,255,255,.15) }
+    .avatar img{ width:100%; height:100%; object-fit:cover; transition:transform .35s ease }
+    .avatar:hover img{ transform:scale(1.06) }
+
+    .hero .points{ display:flex; gap:14px; flex-wrap:wrap; margin-top:14px }
+    .pill{ border:1px solid rgba(255,255,255,.14); padding:6px 10px; border-radius:999px; font-size:12px; opacity:.9 }
+
+    /* ===== ABOUT ===== */
+    .about{ display:grid; grid-template-columns: .8fr 1.2fr; gap:28px; align-items:center }
+    .about .info p{ margin:.3rem 0; color:var(--muted) }
+
+    /* ===== SKILLS ===== */
+    .skills .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+    .skill{ background:rgba(255,255,255,.04); border:1px solid var(--border); padding:14px; border-radius:14px }
+    .skill:hover{ box-shadow:0 0 22px rgba(255,51,85,.35) }
+    .skill .row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px }
+    .bar{ height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden }
+    .bar > span{ display:block; height:100%; background:linear-gradient(90deg, var(--neon-green), var(--neon-red)); box-shadow:0 0 12px rgba(0,255,153,.5) }
+
+    /* ===== EDUCATION ===== */
+    .edu{ display:grid; grid-template-columns:1fr; gap:12px }
+    .edu-item{ background:rgba(255,255,255,.04); border:1px solid var(--border); padding:14px; border-radius:14px }
+    .edu-item:hover{ box-shadow:0 0 22px rgba(255,51,85,.35) }
+
+    /* ===== PROJECTS ===== */
+    .projects .grid{ display:grid; grid-template-columns:repeat( auto-fit, minmax(230px, 1fr) ); gap:16px }
+    .project{ background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:16px; overflow:hidden; min-height:160px; position:relative }
+    .project:hover{ box-shadow:0 0 22px rgba(255,51,85,.35) }
+    .project .thumb{ height:120px; background:linear-gradient(135deg, rgba(0,255,153,.2), rgba(255,51,85,.2)); display:grid; place-items:center; font-weight:700; opacity:.9 }
+    .project .meta{ padding:10px 12px; font-size:14px }
+
+    /* ===== CONTACT ===== */
+    .contact .info-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px }
+    .contact .info{ display:flex; gap:10px; align-items:center; padding:12px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:12px }
+    .contact form{ display:grid; gap:12px; grid-template-columns:1fr 1fr }
+    .contact input, .contact textarea{ width:100%; padding:12px; background:#0b1116; border:1px solid var(--border); border-radius:10px; color:var(--text) }
+    .contact textarea{ grid-column:1 / -1; min-height:120px; resize:vertical }
+    .contact button{ justify-self:end; grid-column:1 / -1; padding:12px 18px; border-radius:12px; border:1px solid rgba(255,255,255,.18); cursor:pointer; color:var(--text);
+      background:linear-gradient(135deg, rgba(0,255,153,.25), rgba(255,51,85,.25));
+    }
+    .contact button:hover{ box-shadow:0 0 25px rgba(0,255,153,.45), 0 0 25px rgba(255,51,85,.35) inset }
+
+    /* ===== FOOTER ===== */
+    footer{ text-align:center; padding:26px 18px; color:var(--muted); border-top:1px solid var(--border); margin-top:30px }
+
+    /* ===== MOUSE TRAIL (glowing dots) ===== */
+    .trail{ position:fixed; width:8px; height:8px; border-radius:50%; pointer-events:none; filter:blur(1px); z-index:9999; opacity:.9; mix-blend-mode:screen;
+      background:radial-gradient(circle, rgba(32,255,128,1), rgba(255,51,85,.9) 70%, transparent 72%);
+      box-shadow:0 0 12px rgba(32,255,128,.9), 0 0 18px rgba(255,51,85,.6);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:900px){ .hero{ grid-template-columns:1fr } .about{ grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="rk-badge">RK</div>
+        <div class="brand"> <strong>ROHIT KUMAR</strong> </div>
+      </div>
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILL</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#projects">PROJECT</a>
+        <a href="#contact">CONTACT</a>
+        <a class="hire-btn" href="#contact">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== HOME ===== -->
+    <section id="home" class="card hero">
+      <div>
+        <div class="pill">Welcome to my portfolio</div>
+        <h1 class="title">ROHIT KUMAR</h1>
+        <div class="typed" aria-live="polite">
+          <span id="type-target">I am a Web Designer</span><span class="cursor"></span>
+        </div>
+        <div class="points">
+          <span class="pill">Front‑End • UI/UX</span>
+          <span class="pill">Responsive Design</span>
+          <span class="pill">Clean Code</span>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar-ring" aria-hidden="true"></div>
+        <div class="avatar">
+          <!-- Replace src with your own image path -->
+          <img src="https://i.postimg.cc/VvSR3wHg/IMG-20250808-161012.jpg" alt="Rohit Kumar" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="card about">
+      <div class="avatar-wrap" style="width:min(270px,90%);">
+        <div class="avatar-ring" aria-hidden="true"></div>
+        <div class="avatar"><img src="https://i.postimg.cc/VvSR3wHg/IMG-20250808-161012.jpg" alt="Rohit Kumar" /></div>
+      </div>
+      <div class="info">
+        <h2 class="section-title">About Me</h2>
+        <p>Hi, I'm Rohit Kumar. I design and build clean, responsive websites with a focus on user experience and performance.</p>
+        <p><strong>Location:</strong> Karsog, Mandi, Himachal Pradesh (175011)</p>
+        <p><strong>Email:</strong> <a href="mailto:rohit9816655610@gmail.com">rohit9816655610@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+918580749823">+91 85807 49823</a></p>
+        <div class="points">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">MS Office</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="card skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid">
+        <div class="skill">
+          <div class="row"><span>HTML</span><span>87%</span></div>
+          <div class="bar"><span style="width:87%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="row"><span>CSS</span><span>80%</span></div>
+          <div class="bar"><span style="width:80%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="row"><span>JavaScript</span><span>75%</span></div>
+          <div class="bar"><span style="width:75%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="row"><span>Vue</span><span>58%</span></div>
+          <div class="bar"><span style="width:58%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="row"><span>MS Office</span><span>84%</span></div>
+          <div class="bar"><span style="width:84%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="card">
+      <h2 class="section-title">Education</h2>
+      <div class="edu">
+        <div class="edu-item">
+          <strong>10th – H.P. Board, Dharamshala</strong>
+          <div>Year: 2019–2020 | Percentage: 57%</div>
+        </div>
+        <div class="edu-item">
+          <strong>12th – H.P. Board</strong>
+          <div>Year: 2021–2022 | Percentage: 68%</div>
+        </div>
+        <div class="edu-item">
+          <strong>ITI – COPA (SOA Govt ITI, Sunni)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="card projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid">
+        <!-- Replace each .project box content with your project links/images -->
+        <a class="project" href="https://rohitkumar152005.github.io/choozze-project/" target="_blank" rel="noreferrer">
+          <div class="thumb">choozze-project</div>
+          <div class="meta"><strong>Project One</strong><br/>Short description</div>
+        </a>
+        <a class="project" href="https://rohitkumar152005.github.io/calculator-project/" target="_blank" rel="noreferrer">
+          <div class="thumb">calculator-project</div>
+          <div class="meta"><strong>Project Two</strong><br/>Short description</div>
+        </a>
+        <a class="project" href="https://rohitkumar152005.github.io/image-slider/" target="_blank" rel="noreferrer">
+          <div class="thumb">image-slider project</div>
+          <div class="meta"><strong>Project Three</strong><br/>Short description</div>
+        </a>
+        <a class="project" href="https://rohitkumar152005.github.io/drag-and-drop-project/" target="_blank" rel="noreferrer">
+          <div class="thumb">Drag and Drop project</div>
+          <div class="meta"><strong>Project Four</strong><br/>Short description</div>
+        </a>
+        <a class="project" href="https://rohitkumar152005.github.io/weather-project/" target="_blank" rel="noreferrer">
+          <div class="thumb">weather-project</div>
+          <div class="meta"><strong>Project Five</strong><br/>Short description</div>
+        </a>
+        <a class="project" href="https://rohitkumar152005.github.io/Api-project/" target="_blank" rel="noreferrer">
+          <div class="thumb">API-project</div>
+          <div class="meta"><strong>Project Six</strong><br/>Short description</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="card contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="info-list">
+        <div class="info"><i class="fa-solid fa-envelope"></i> <a href="mailto:rohit9816655610@gmail.com">rohit9816655610@gmail.com</a></div>
+        <div class="info"><i class="fa-solid fa-phone"></i> <a href="tel:+918580749823">+91 85807 49823</a></div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Message sent! (Demo)'); this.reset();">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Rohit Kumar • All Rights Reserved
+  </footer>
+
+  <script>
+    /* ===== YEAR ===== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ===== TYPE / ROTATING LINES ===== */
+    (function(){
+      const lines = [
+        'I am a Web Designer',
+        'I am a Front‑End Developer',
+        'I love clean UI / UX',
+        'I build responsive websites'
+      ];
+      const el = document.getElementById('type-target');
+      let i = 0, char = 0, deleting = false;
+      const speed = { type: 55, erase: 32, hold: 1200 };
+
+      function tick(){
+        const current = lines[i % lines.length];
+        if(!deleting){
+          char++;
+          el.textContent = current.slice(0, char);
+          if(char === current.length){ deleting = true; setTimeout(tick, speed.hold); return; }
+          setTimeout(tick, speed.type);
+        } else {
+          char--;
+          el.textContent = current.slice(0, char);
+          if(char === 0){ deleting = false; i++; }
+          setTimeout(tick, speed.erase);
+        }
+      }
+      tick();
+    })();
+
+    /* ===== MOUSE TRAIL (glowing dots) ===== */
+    (function(){
+      const MAX = 18; // number of dots on screen
+      const life = 650; // ms
+      let pool = [];
+      function spawn(x,y){
+        const d = document.createElement('div');
+        d.className = 'trail';
+        d.style.left = (x-4) + 'px';
+        d.style.top  = (y-4) + 'px';
+        document.body.appendChild(d);
+        const start = performance.now();
+        function fade(t){
+          const k = (t - start)/life;
+          if(k >= 1){ d.remove(); return; }
+          d.style.transform = `scale(${1-k})`;
+          d.style.opacity = String(1 - k);
+          requestAnimationFrame(fade);
+        }
+        requestAnimationFrame(fade);
+        pool.push(d);
+        if(pool.length > MAX){ pool.shift().remove(); }
+      }
+      window.addEventListener('mousemove', e => spawn(e.clientX, e.clientY));
+      // a little sparkle on load
+      setTimeout(()=>spawn(innerWidth/2, innerHeight/2), 300);
+    })();
+
+    /* ===== ACTIVE NAV HIGHLIGHT (optional) ===== */
+    const links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = '#' + entry.target.id;
+        const a = links.find(l=>l.getAttribute('href')===id);
+        if(a){ a.style.opacity = entry.isIntersecting? '1' : '.7'; }
+      })
+    },{rootMargin:'-50% 0px -45% 0px', threshold:.01});
+    document.querySelectorAll('main section').forEach(sec=>io.observe(sec));
+  </script>
+</body>
+</html>
